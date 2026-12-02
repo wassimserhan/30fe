@@ -741,4 +741,10 @@ function tr_create_my_taxonomy() {
 }
 add_action( 'init', 'tr_create_my_taxonomy' );
 
- ?>
+ // Use the classic editor for pages on the Expertise template, so its ACF fields
+// (selected case studies) save reliably. Other pages keep the block editor.
+add_filter('use_block_editor_for_post', function ($use, $post) {
+    return ($post && get_page_template_slug($post) === 'expertise.php') ? false : $use;
+}, 10, 2);
+
+?>

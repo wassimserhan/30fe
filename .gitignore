@@ -20,6 +20,7 @@ wp-content/plugins/hello.php
 /sitemap.xml.gz
 
 index.php
+!wp-content/themes/30fe/index.php
 wp-activate.php
 wp-admin/
 wp-blog-header.php
