@@ -529,6 +529,49 @@ function theme_post_type_expertise() {
 
     add_action( 'init', 'theme_post_type_seminars' );
 
+
+function theme_post_type_case_studies() {
+    $labels = array(
+        "name" => __( "Case Studies", "" ),
+        "singular_name" => __( "Case Study", "" ),
+        'add_new' => _x('Add New', 'case study item'),
+        'add_new_item' => __('Add New Case Study'),
+        'edit_item' => __('Edit Case Study'),
+        'new_item' => __('New Case Study'),
+    );
+
+    $args = array(
+        "labels" => $labels,
+        "description" => "",
+        "public" => true,
+        "publicly_queryable" => true,
+        "show_ui" => true,
+        "show_in_rest" => true,
+        "rest_base" => "",
+        "has_archive" => false,
+        "menu_icon" => 'dashicons-portfolio',
+        "show_in_menu" => true,
+        "show_in_nav_menus" => true,
+        "exclude_from_search" => false,
+        "capability_type" => "post",
+        "map_meta_cap" => true,
+        "hierarchical" => false,
+        "rewrite" => array( "slug" => "case-studies", "with_front" => true ),
+        "query_var" => true,
+        "supports" => array( "title", "thumbnail", "editor" ),
+    );
+
+    register_post_type( "case-studies", $args );
+}
+
+    add_action( 'init', 'theme_post_type_case_studies' );
+
+    // Share the standard Insights categories with case studies
+    function theme_case_study_categories() {
+        register_taxonomy_for_object_type('category', 'case-studies');
+    }
+    add_action('init', 'theme_case_study_categories');
+
     
 //Register Categories
 

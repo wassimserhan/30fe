@@ -15,7 +15,7 @@
     <?php 
 if (
     $card_index === 0 &&
-    strpos($url, 'expertise') !== false &&
+    (strpos($url, 'expertise') !== false || strpos($url, 'case-studies') !== false) &&
     strpos($url, 'digital-media-analysis') === false
 ): ?>
     <section class="pill team-card__pill">

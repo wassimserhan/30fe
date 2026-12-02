@@ -157,18 +157,20 @@ if (true) {
       gsap.set(".nav__dropdown-grid", { backgroundColor: expertiseNav, borderColor: $black })
       gsap.set(".nav__items__button", { backgroundColor: $blackOpacity })
 
-      sectionColors = [expertiseNav];
-      navColors = [expertiseNav];
-      navItems = [$black];
-      navItemsButton = [$blackOpacity];
-      navBorder = [$black, $black];
-      navDropdown = [expertiseNav];
-      logoColor = [$logoBlack];
-      searchBorder = [$black];
-      searchIcon = [$logoWhite];
-      navButton = [$black];
-      navButtonColor = [$whitesmoke];
-      plus = [$logoBlack];
+      // The page header uses the expertise colour; every .fullscreen section below it
+      // (case studies, contact, insights) stays whitesmoke.
+      sectionColors = [$whitesmoke];
+      navColors = [$whitesmoke, $whitesmoke, $whitesmoke];
+      navItems = [$black, $black, $black];
+      navItemsButton = [$blackOpacity, $blackOpacity, $blackOpacity];
+      navBorder = [$black, $black, $black];
+      navDropdown = [$whitesmoke, $whitesmoke, $whitesmoke];
+      logoColor = [$logoBlack, $logoBlack, $logoBlack];
+      searchBorder = [$black, $black, $black];
+      searchIcon = [$logoWhite, $logoWhite, $logoWhite];
+      navButton = [$black, $black, $black];
+      navButtonColor = [$whitesmoke, $whitesmoke, $whitesmoke];
+      plus = [$logoBlack, $logoBlack, $logoBlack];
       navScroll = true;
       break;
 
@@ -270,6 +272,22 @@ if (true) {
       break;
 
     case 'single-sector.php':
+      gsap.set(".nav", { backgroundColor: $whitesmoke })
+      gsap.set(".nav__dropdown-grid", { backgroundColor: $whitesmoke, borderColor: $black });
+      gsap.set(".nav__items__button", { backgroundColor: $blackOpacity });
+      sectionColors = [$whitesmoke];
+      navColors = [$whitesmoke];
+      navScroll = false;
+      break;
+    case 'case-studies.php':
+      gsap.set(".nav", { backgroundColor: $whitesmoke })
+      gsap.set(".nav__dropdown-grid", { backgroundColor: $whitesmoke, borderColor: $black });
+      gsap.set(".nav__items__button", { backgroundColor: $blackOpacity });
+      sectionColors = [$taupe, $whitesmoke];
+      navColors = [$taupe, $whitesmoke];
+      navScroll = false;
+      break;
+    case 'single-case-studies.php':
       gsap.set(".nav", { backgroundColor: $whitesmoke })
       gsap.set(".nav__dropdown-grid", { backgroundColor: $whitesmoke, borderColor: $black });
       gsap.set(".nav__items__button", { backgroundColor: $blackOpacity });

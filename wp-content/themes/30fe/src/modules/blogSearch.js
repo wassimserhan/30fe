@@ -50,13 +50,13 @@ document.addEventListener('DOMContentLoaded', () => {
         option.classList.add('active');
 
         // Run AJAX filter
-        runCategoryFilter(option.getAttribute('data-value'));
+        runCategoryFilter(option.getAttribute('data-value'), dropdown);
       });
     });
   });
 
   // AJAX request for category filtering
-  function runCategoryFilter(category) {
+  function runCategoryFilter(category, dropdown) {
     const ajaxUrl = typeof wpAjax !== 'undefined' ? wpAjax.ajaxUrl : `${window.location.origin}/wp-admin/admin-ajax.php`;
 
     if (!category) {
@@ -65,18 +65,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const params = new URLSearchParams();
-    params.append('action', 'insights_search');
+    params.append('action', dropdown.dataset.action || 'insights_search');
     params.append('category', category);
 
-    const button = document.querySelector('.insights__load');
-    const postsList = document.querySelector('.insights__grid');
+    const button = document.querySelector(dropdown.dataset.load || '.insights__load');
+    const postsList = document.querySelector(dropdown.dataset.grid || '.insights__grid');
 
     axios.post(ajaxUrl, params)
       .then(res => {
         if (postsList) {
           postsList.innerHTML = res.data.data;
         } else {
-          console.error('Insights grid element not found.');
+          console.error('Posts grid element not found.');
         }
 
         if (button && button.parentNode) {

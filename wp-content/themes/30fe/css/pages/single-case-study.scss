@@ -1,0 +1,319 @@
+// Case study single – built from Figma "Wireframe - 19" (1920px frame)
+.case-study {
+  // ---- Intro -------------------------------------------------
+  &__intro {
+    padding-top: 7.4rem;
+    padding-bottom: 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+
+    .pill {
+      margin: 0;
+    }
+
+    // Figma label has no letter-spacing (the global <p> rule would tighten it)
+    .pill__label {
+      letter-spacing: 0;
+      margin: 0;
+    }
+
+    @include bp(laptop) {
+      padding-top: 8rem;
+      padding-bottom: 3rem;
+    }
+  }
+
+  &__title {
+    font-size: 72px;
+    font-weight: 700;
+    line-height: 100%;
+    letter-spacing: -3.6px;
+    color: $orange;
+    margin: 0;
+
+    @include bp(tablet) {
+      font-size: 40px;
+      letter-spacing: -2px;
+    }
+  }
+
+  &__subtitle {
+    font-size: 45px;
+    font-weight: 700;
+    line-height: 52px;
+    color: $black;
+    margin: 0;
+
+    @include bp(tablet) {
+      font-size: 24px;
+      line-height: 120%;
+    }
+  }
+
+  &__figure {
+    width: 100%;
+    margin: 0;
+  }
+
+  // Same behaviour as the Insights hero: full width, natural height, no crop
+  &__image {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  // ---- Description + details --------------------------------
+  &__body {
+    background-color: $whitesmoke;
+  }
+
+  &__body-inner {
+    padding-top: 7.5rem;
+    padding-bottom: 7rem;
+    max-width: 1920px;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 18% 1fr;
+    gap: 2rem;
+
+    @include bp(laptop) {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+
+  &__label {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 100%;
+    letter-spacing: -1.5px;
+    color: $orange;
+    margin: 0;
+
+    @include bp(tablet) {
+      font-size: 24px;
+    }
+  }
+
+  &__description {
+    font-size: 36px;
+    line-height: 44px;
+    letter-spacing: -1px;
+    color: $black;
+    max-width: 1347px;
+
+    p {
+      margin: 0;
+    }
+
+    @include bp(tablet) {
+      font-size: 20px;
+      line-height: 140%;
+    }
+  }
+
+  &__details {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin: 5rem 0 4rem;
+    padding-left: calc(18% + 2rem);
+
+    @include bp(laptop) {
+      grid-template-columns: 1fr 1fr;
+      padding-left: 0;
+      margin: 3rem 0 2rem;
+    }
+  }
+
+  &__detail {
+    dt,
+    dd {
+      margin: 0;
+      font-size: 24px;
+      line-height: 100%;
+      letter-spacing: -1.2px;
+      text-transform: uppercase;
+      color: $black;
+
+      @include bp(tablet) {
+        font-size: 16px;
+        letter-spacing: -0.8px;
+      }
+    }
+
+    dt {
+      font-weight: 500;
+    }
+
+    dd {
+      font-weight: 700;
+    }
+  }
+
+  &__line {
+    border: none;
+    border-top: 2px solid $black;
+    margin: 0 0 7rem;
+  }
+
+  // ---- Methodology ------------------------------------------
+  &__methodology {
+    color: $black;
+    font-size: 16px;
+    line-height: 1.4;
+    max-width: 1344px;
+
+    h2,
+    h3 {
+      font-size: 72px;
+      font-weight: 700;
+      line-height: 100%;
+      letter-spacing: -3.6px;
+      margin: 0 0 2rem;
+
+      @include bp(tablet) {
+        font-size: 36px;
+        letter-spacing: -1.8px;
+      }
+    }
+
+    p {
+      margin: 0 0 1.4em;
+    }
+
+    h2:not(:first-child),
+    h3:not(:first-child) {
+      margin-top: 4rem;
+    }
+  }
+
+  // ---- Gallery ----------------------------------------------
+  &__gallery {
+    background-color: $whitesmoke;
+    padding: 0 0 3rem;
+  }
+
+  // ---- Contact ----------------------------------------------
+  &__contact {
+    background-color: $whitesmoke;
+    padding: 40px 0 0;
+  }
+
+  &__contact-band {
+    background-color: $orange;
+    padding: 68px 1.5rem;
+    display: flex;
+    justify-content: center;
+
+    .team-card {
+      border: 1px solid $taupe;
+      padding: 64px;
+      margin: 0;
+      min-height: 600px;
+      max-width: none;
+      width: 356px;
+
+      @include bp(phone) {
+        width: 100%;
+        padding: 32px;
+      }
+    }
+
+    .team-card__name {
+      font-size: 24px;
+      line-height: 1.4;
+      letter-spacing: -0.72px;
+      padding-top: 0;
+    }
+
+    .team-card__pill {
+      margin: 24px 0 0;
+    }
+
+    .team-card__title {
+      padding: 8px 0 16px;
+    }
+  }
+}
+
+// Reuses the "Contact an Expert" slider (#slider2 / .splide-form); only styling differs
+.splide-case.splide-form {
+  max-width: none;
+  width: 100%;
+  background-color: transparent;
+  overflow: visible;
+  position: relative;
+  padding: 0 0 90px;
+
+  .splide__track {
+    margin: 0;
+    padding: 0;
+  }
+
+  .splide__slide img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 943 / 712;
+    object-fit: cover;
+  }
+
+  .splide__arrow {
+    position: absolute;
+    top: auto !important;
+    bottom: 0 !important;
+    left: auto !important;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: transparent;
+    border: 1px solid $black;
+    opacity: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+
+    &:before {
+      display: none;
+    }
+
+    // Splide's arrow path sits in the top-left of its 40x40 box. Pivot on the
+    // glyph's own centre (12/40 = 30%) and nudge it to the middle of the button,
+    // so prev (mirrored) and next are identical.
+    svg {
+      width: 1.5em;
+      height: 1.5em;
+      transform-origin: 30% 30%;
+    }
+  }
+
+  .splide__arrow--next {
+    right: 8rem !important;
+
+    svg {
+      transform: translate(0.3em, 0.3em) !important;
+    }
+  }
+
+  .splide__arrow--prev {
+    right: calc(8rem + 65px) !important;
+
+    svg {
+      transform: translate(0.3em, 0.3em) scaleX(-1) !important;
+    }
+  }
+
+  @include bp(laptop) {
+    .splide__arrow--next {
+      right: 1.5rem !important;
+    }
+
+    .splide__arrow--prev {
+      right: calc(1.5rem + 65px) !important;
+    }
+  }
+}

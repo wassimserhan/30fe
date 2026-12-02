@@ -7,7 +7,7 @@ function load_more_posts() {
 
     $query_args = [
         'post_type'      => $post_type,
-        'posts_per_page' => 9,
+        'posts_per_page' => $post_type === 'case-studies' ? 6 : 9,
         'paged'          => $next_page,
         'post_status'    => 'publish',
     ];
@@ -44,6 +44,8 @@ function load_more_posts() {
                 get_template_part('modules/news-card');
             } elseif ($post_type === 'seminars') {
                 get_template_part('modules/seminars-card');
+            } elseif ($post_type === 'case-studies') {
+                get_template_part('modules/case-study-card');
             } else {
                 get_template_part('modules/default-card');
             }
@@ -60,3 +62,33 @@ function load_more_posts() {
 
 add_action('wp_ajax_load_more_posts', 'load_more_posts');
 add_action('wp_ajax_nopriv_load_more_posts', 'load_more_posts');
+
+function case_studies_filter() {
+    $category = isset($_POST['category']) ? sanitize_title($_POST['category']) : '';
+
+    $args = [
+        'post_type'      => 'case-studies',
+        'posts_per_page' => -1,
+        'post_status'    => 'publish',
+    ];
+    if ($category && $category !== 'all') {
+        $args['category_name'] = $category;
+    }
+
+    $query = new WP_Query($args);
+
+    if ($query->have_posts()) {
+        ob_start();
+        while ($query->have_posts()) {
+            $query->the_post();
+            get_template_part('modules/case-study-card');
+        }
+        wp_reset_postdata();
+        wp_send_json_success(ob_get_clean());
+    }
+
+    wp_reset_postdata();
+    wp_send_json_error('No posts!');
+}
+add_action('wp_ajax_case_studies_filter', 'case_studies_filter');
+add_action('wp_ajax_nopriv_case_studies_filter', 'case_studies_filter');

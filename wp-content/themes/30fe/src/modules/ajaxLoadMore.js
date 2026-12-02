@@ -29,6 +29,12 @@ document.addEventListener('DOMContentLoaded', function () {
         if (response.data.success) {
           postsContainer.insertAdjacentHTML('beforeend', response.data.data);
           loadMoreBtn.setAttribute('data-page', currentPage);
+
+          // Hide the button once the last page has been loaded (when the page provides data-max)
+          const maxPages = parseInt(loadMoreBtn.getAttribute('data-max'), 10);
+          if (maxPages && currentPage >= maxPages) {
+            loadMoreBtn.style.display = 'none';
+          }
         } else {
           loadMoreBtn.style.display = 'none'; // Hide button if no more posts
           console.log(response.data.data); // Log error msg

@@ -2,6 +2,12 @@
 
 <?php 
 get_header();
+
+// Editor-selected case studies (ACF on this page): first = large item, then up to 3 cards
+$selected_ids = array_merge(
+    array((int) get_field('selected_case_study')),
+    (array) get_field('selected_case_studies')
+);
 ?>
 
 <!-- mobile-->
@@ -63,6 +69,8 @@ get_header();
             </section>
         </section>
 
+        <?php $cs_ids = $selected_ids; $cs_heading = 'Selected Case Studies'; include get_template_directory() . '/modules/case-studies-section.php'; ?>
+
         <?php include get_template_directory() . '/modules/email.php'; ?>
     </section>
 
@@ -106,6 +114,8 @@ get_header();
                 </section>
             </section>
         </section>
+        <?php $cs_ids = $selected_ids; $cs_heading = 'Selected Case Studies'; include get_template_directory() . '/modules/case-studies-section.php'; ?>
+
         <?php include get_template_directory() . '/modules/email.php'; ?>
     </section>
 

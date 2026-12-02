@@ -3852,7 +3852,14 @@ if (slider2) {
       next: 'splide__arrow--next splide-form__arrow--next'
     },
     type: 'loop',
-    perPage: 1,
+    // defaults to 1; a page can opt in with data-per-page / data-gap (e.g. case studies)
+    perPage: parseInt(slider2.dataset.perPage, 10) || 1,
+    gap: slider2.dataset.gap || 0,
+    breakpoints: slider2.dataset.perPage ? {
+      768: {
+        perPage: 1
+      }
+    } : {},
     pagination: false,
     keyboard: true,
     arrowPath: 'M12 4L10.59 5.41L16.17 11H4V13H16.17L10.59 18.59L12 20L20 12L12 4Z'
@@ -4149,6 +4156,12 @@ document.addEventListener('DOMContentLoaded', function () {
       if (response.data.success) {
         postsContainer.insertAdjacentHTML('beforeend', response.data.data);
         loadMoreBtn.setAttribute('data-page', currentPage);
+
+        // Hide the button once the last page has been loaded (when the page provides data-max)
+        const maxPages = parseInt(loadMoreBtn.getAttribute('data-max'), 10);
+        if (maxPages && currentPage >= maxPages) {
+          loadMoreBtn.style.display = 'none';
+        }
       } else {
         loadMoreBtn.style.display = 'none'; // Hide button if no more posts
         console.log(response.data.data); // Log error msg
@@ -4220,28 +4233,28 @@ document.addEventListener('DOMContentLoaded', () => {
         option.classList.add('active');
 
         // Run AJAX filter
-        runCategoryFilter(option.getAttribute('data-value'));
+        runCategoryFilter(option.getAttribute('data-value'), dropdown);
       });
     });
   });
 
   // AJAX request for category filtering
-  function runCategoryFilter(category) {
+  function runCategoryFilter(category, dropdown) {
     const ajaxUrl = typeof wpAjax !== 'undefined' ? wpAjax.ajaxUrl : `${window.location.origin}/wp-admin/admin-ajax.php`;
     if (!category) {
       console.error('Category value not found on the clicked element.');
       return;
     }
     const params = new URLSearchParams();
-    params.append('action', 'insights_search');
+    params.append('action', dropdown.dataset.action || 'insights_search');
     params.append('category', category);
-    const button = document.querySelector('.insights__load');
-    const postsList = document.querySelector('.insights__grid');
+    const button = document.querySelector(dropdown.dataset.load || '.insights__load');
+    const postsList = document.querySelector(dropdown.dataset.grid || '.insights__grid');
     axios__WEBPACK_IMPORTED_MODULE_0__["default"].post(ajaxUrl, params).then(res => {
       if (postsList) {
         postsList.innerHTML = res.data.data;
       } else {
-        console.error('Insights grid element not found.');
+        console.error('Posts grid element not found.');
       }
       if (button && button.parentNode) {
         button.parentNode.removeChild(button);
@@ -5850,18 +5863,21 @@ if (true) {
       gsap.set(".nav__items__button", {
         backgroundColor: $blackOpacity
       });
-      sectionColors = [expertiseNav];
-      navColors = [expertiseNav];
-      navItems = [$black];
-      navItemsButton = [$blackOpacity];
-      navBorder = [$black, $black];
-      navDropdown = [expertiseNav];
-      logoColor = [$logoBlack];
-      searchBorder = [$black];
-      searchIcon = [$logoWhite];
-      navButton = [$black];
-      navButtonColor = [$whitesmoke];
-      plus = [$logoBlack];
+
+      // The page header uses the expertise colour; every .fullscreen section below it
+      // (case studies, contact, insights) stays whitesmoke.
+      sectionColors = [$whitesmoke];
+      navColors = [$whitesmoke, $whitesmoke, $whitesmoke];
+      navItems = [$black, $black, $black];
+      navItemsButton = [$blackOpacity, $blackOpacity, $blackOpacity];
+      navBorder = [$black, $black, $black];
+      navDropdown = [$whitesmoke, $whitesmoke, $whitesmoke];
+      logoColor = [$logoBlack, $logoBlack, $logoBlack];
+      searchBorder = [$black, $black, $black];
+      searchIcon = [$logoWhite, $logoWhite, $logoWhite];
+      navButton = [$black, $black, $black];
+      navButtonColor = [$whitesmoke, $whitesmoke, $whitesmoke];
+      plus = [$logoBlack, $logoBlack, $logoBlack];
       navScroll = true;
       break;
     case 'single.php':
@@ -6038,6 +6054,36 @@ if (true) {
       navScroll = false;
       break;
     case 'single-sector.php':
+      gsap.set(".nav", {
+        backgroundColor: $whitesmoke
+      });
+      gsap.set(".nav__dropdown-grid", {
+        backgroundColor: $whitesmoke,
+        borderColor: $black
+      });
+      gsap.set(".nav__items__button", {
+        backgroundColor: $blackOpacity
+      });
+      sectionColors = [$whitesmoke];
+      navColors = [$whitesmoke];
+      navScroll = false;
+      break;
+    case 'case-studies.php':
+      gsap.set(".nav", {
+        backgroundColor: $whitesmoke
+      });
+      gsap.set(".nav__dropdown-grid", {
+        backgroundColor: $whitesmoke,
+        borderColor: $black
+      });
+      gsap.set(".nav__items__button", {
+        backgroundColor: $blackOpacity
+      });
+      sectionColors = [$taupe, $whitesmoke];
+      navColors = [$taupe, $whitesmoke];
+      navScroll = false;
+      break;
+    case 'single-case-studies.php':
       gsap.set(".nav", {
         backgroundColor: $whitesmoke
       });

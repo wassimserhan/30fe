@@ -1,0 +1,295 @@
+// Case studies listing – built from Figma "Wireframe - 20"
+.case-studies {
+  font-family: "Inter", sans-serif;
+
+  &__hero {
+    background-color: $taupe;
+
+    .max-padding {
+      padding-top: 11rem;
+      padding-bottom: 6rem;
+    }
+  }
+
+  &__intro {
+    font-size: 50px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -1.5px;
+    color: $black;
+    margin: 1.5rem 0 0;
+    max-width: 1100px;
+
+    @include bp(tablet) {
+      font-size: 24px;
+      letter-spacing: -0.7px;
+    }
+  }
+
+
+  &__line {
+    border: none;
+    border-top: 1px solid $black;
+    margin: 2.25rem 0 2.5rem;
+  }
+
+  &__headline {
+    font-size: 104px;
+    font-weight: 700;
+    line-height: 100%;
+    letter-spacing: -5.2px;
+    color: $black;
+    margin: 0;
+
+    @include bp(tablet) {
+      font-size: 48px;
+      letter-spacing: -2.4px;
+    }
+  }
+
+  &__subheadline {
+    font-size: 80px;
+    font-weight: 700;
+    line-height: 100%;
+    letter-spacing: -4px;
+    color: $black;
+    margin: 0 0 5rem;
+
+    @include bp(tablet) {
+      font-size: 40px;
+      letter-spacing: -2px;
+      margin-bottom: 2.5rem;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+
+    @include bp(laptop) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3rem 2rem;
+    }
+
+    @include bp(tablet_small) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__load {
+    display: block;
+    margin: 5rem auto 0;
+    // same size as the News "Load More" button; outlined per the Figma design
+    padding: 16px 24px;
+    background-color: transparent;
+    color: $black;
+    border: 1px solid $black;
+    font-size: 12px;
+
+    &:hover {
+      background-color: $black;
+      color: $whitesmoke;
+    }
+  }
+}
+
+// Featured item: large image (2 columns) + text beside it (1 column)
+.case-featured {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 3rem;
+  align-items: start;
+
+  @include bp(laptop) {
+    grid-template-columns: 1fr;
+  }
+
+  &__figure {
+    display: block;
+    aspect-ratio: 658 / 364;
+    background-color: #d9d9d9;
+    overflow: hidden;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .case-featured__content {
+    height: auto;
+
+    .case-card__more {
+      margin-top: 0;
+    }
+  }
+}
+
+.case-studies__hero .case-studies__subheadline--featured {
+  margin: 8rem 0 3rem;
+
+  @include bp(tablet) {
+    margin: 4rem 0 2rem;
+  }
+}
+
+// Figma card group is scaled 1.36x in the wireframe; values below are the true sizes
+.case-card {
+  &__link {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    color: $black;
+    text-decoration: none;
+    height: 100%;
+  }
+
+  &__figure {
+    margin: 0;
+    background-color: #d9d9d9;
+    height: 220px;
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__title {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.6px;
+    margin: 0;
+  }
+
+  &__copy {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  &__more {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    margin-top: auto;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    img {
+      width: 24px;
+      height: 24px;
+      flex: none;
+    }
+  }
+}
+
+// Expertise page: "Recent Case Studies" (Figma Expertise page frame, 1280px scale)
+.expertise-case-studies {
+  font-family: "Inter", sans-serif;
+  background-color: $whitesmoke;
+
+  .max-padding {
+    padding-top: 8rem;
+    padding-bottom: 8rem;
+  }
+
+  &__header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+
+    @include bp(tablet) {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  &__title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    max-width: 768px;
+
+    .pill {
+      margin: 0;
+    }
+
+    .pill__label {
+      letter-spacing: 0;
+      margin: 0;
+    }
+  }
+
+  &__headline {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 100%;
+    letter-spacing: -2.4px;
+    color: $black;
+    margin: 0;
+
+    @include bp(tablet) {
+      font-size: 36px;
+      letter-spacing: -1.8px;
+    }
+  }
+
+  &__copy {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.6px;
+    color: $black;
+    margin: 0;
+  }
+
+  &__button {
+    flex: none;
+    padding: 16px 32px;
+    border: 1px solid $black;
+    color: $black;
+    font-size: 12px;
+    line-height: 1.5;
+    text-transform: uppercase;
+    text-decoration: none;
+
+    &:hover {
+      background-color: $black;
+      color: $whitesmoke;
+    }
+  }
+
+  &__line {
+    border: none;
+    border-top: 1px solid $black;
+    margin: 1.5rem 0;
+
+    &--cards {
+      margin: 1.9rem 0 1.5rem;
+    }
+  }
+}
+
+.case-featured--end {
+  align-items: end;
+}

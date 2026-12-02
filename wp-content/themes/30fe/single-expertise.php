@@ -172,6 +172,9 @@ if ($file): ?>
 
 
 
+    <!-- Recent Case Studies -->
+    <?php include get_template_directory() . '/modules/expertise-case-studies.php'; ?>
+
     <!-- Form -->
     <section class="expertise-form fullscreen">
         <section class="max-width max-padding expertise-form--no-padding">

@@ -44,7 +44,10 @@ if (slider2) {
     },
 
     type: 'loop',
-    perPage: 1,
+    // defaults to 1; a page can opt in with data-per-page / data-gap (e.g. case studies)
+    perPage: parseInt(slider2.dataset.perPage, 10) || 1,
+    gap: slider2.dataset.gap || 0,
+    breakpoints: slider2.dataset.perPage ? { 768: { perPage: 1 } } : {},
     pagination: false,
     keyboard: true,
     arrowPath: 'M12 4L10.59 5.41L16.17 11H4V13H16.17L10.59 18.59L12 20L20 12L12 4Z',
