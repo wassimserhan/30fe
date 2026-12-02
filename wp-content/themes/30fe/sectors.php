@@ -1,4 +1,4 @@
-<?php /* Template Name: Expertise */ ?>
+<?php /* Template Name: Sectors */ ?>
 
 <?php 
 get_header();
