@@ -1,4 +1,20 @@
 // Case study single – built from Figma "Wireframe - 19" (1920px frame)
+
+// Title column; the minimum keeps "Project description" on one line
+$label-column: unquote("max(18%, 13.75rem)");
+
+// Same values as the global <p> style
+@mixin paragraph-style {
+  font-size: 1.25rem;
+  line-height: 150%;
+  letter-spacing: -0.01875rem;
+
+  @include bp(tablet) {
+    font-size: 1.125rem;
+    letter-spacing: -0.04rem;
+  }
+}
+
 .case-study {
   // ---- Intro -------------------------------------------------
   &__intro {
@@ -71,12 +87,11 @@
   &__body-inner {
     padding-top: 7.5rem;
     padding-bottom: 7rem;
-    max-width: 1920px;
   }
 
   &__row {
     display: grid;
-    grid-template-columns: 18% 1fr;
+    grid-template-columns: #{$label-column} 1fr;
     gap: 2rem;
 
     @include bp(laptop) {
@@ -86,32 +101,22 @@
   }
 
   &__label {
-    font-size: 30px;
+    @include paragraph-style;
     font-weight: 700;
-    line-height: 100%;
-    letter-spacing: -1.5px;
     color: $orange;
     margin: 0;
-
-    @include bp(tablet) {
-      font-size: 24px;
-    }
   }
 
   &__description {
-    font-size: 36px;
-    line-height: 44px;
-    letter-spacing: -1px;
+    @include paragraph-style;
     color: $black;
-    max-width: 1347px;
 
     p {
-      margin: 0;
+      margin: 0 0 1.4em;
     }
 
-    @include bp(tablet) {
-      font-size: 20px;
-      line-height: 140%;
+    p:last-child {
+      margin-bottom: 0;
     }
   }
 
@@ -120,7 +125,7 @@
     grid-template-columns: repeat(4, 1fr);
     gap: 2rem;
     margin: 5rem 0 4rem;
-    padding-left: calc(18% + 2rem);
+    padding-left: calc(#{$label-column} + 2rem);
 
     @include bp(laptop) {
       grid-template-columns: 1fr 1fr;
@@ -132,17 +137,10 @@
   &__detail {
     dt,
     dd {
+      @include paragraph-style;
       margin: 0;
-      font-size: 24px;
-      line-height: 100%;
-      letter-spacing: -1.2px;
       text-transform: uppercase;
       color: $black;
-
-      @include bp(tablet) {
-        font-size: 16px;
-        letter-spacing: -0.8px;
-      }
     }
 
     dt {
@@ -151,6 +149,7 @@
 
     dd {
       font-weight: 700;
+      margin-top: 0.75rem;
     }
   }
 
@@ -162,22 +161,21 @@
 
   // ---- Methodology ------------------------------------------
   &__methodology {
+    @include paragraph-style;
     color: $black;
-    font-size: 16px;
-    line-height: 1.4;
-    max-width: 1344px;
 
     h2,
     h3 {
-      font-size: 72px;
+      // Same values as the global <h3> style
+      font-size: 2.5rem;
       font-weight: 700;
-      line-height: 100%;
-      letter-spacing: -3.6px;
-      margin: 0 0 2rem;
+      line-height: 120%;
+      letter-spacing: -0.125rem;
+      margin: 0 0 1.5rem;
 
       @include bp(tablet) {
-        font-size: 36px;
-        letter-spacing: -1.8px;
+        font-size: 1.5rem;
+        letter-spacing: -0.04rem;
       }
     }
 
