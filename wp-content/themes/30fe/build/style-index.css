@@ -5590,7 +5590,7 @@ body.admin-bar .search-overlay--desktop {
   font-weight: 700;
   line-height: 100%;
   letter-spacing: -3.6px;
-  color: #ff6f48;
+  color: #1d1c1d;
   margin: 0;
 }
 @media (max-width: 820px) {
@@ -5644,7 +5644,7 @@ body.admin-bar .search-overlay--desktop {
   line-height: 150%;
   letter-spacing: -0.01875rem;
   font-weight: 700;
-  color: #ff6f48;
+  color: #1d1c1d;
   margin: 0;
 }
 @media (max-width: 820px) {
@@ -5706,7 +5706,7 @@ body.admin-bar .search-overlay--desktop {
 }
 .case-study__detail dd {
   font-weight: 700;
-  margin-top: 0.75rem;
+  margin-top: 1.5em;
 }
 .case-study__line {
   border: none;
@@ -5756,7 +5756,7 @@ body.admin-bar .search-overlay--desktop {
   padding: 40px 0 0;
 }
 .case-study__contact-band {
-  background-color: #ff6f48;
+  background-color: #1d1c1d;
   padding: 68px 1.5rem;
   display: flex;
   justify-content: center;

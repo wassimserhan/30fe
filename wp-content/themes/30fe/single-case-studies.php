@@ -11,6 +11,21 @@ $methodology = get_field('methodology');
 $gallery     = get_field('gallery');
 $contact     = get_field('contact'); // Team post ID
 
+// Pill shows the first assigned category (ignoring the default one)
+$pill_label = 'Case Study';
+foreach (get_the_category() as $category) {
+    if ($category->slug !== 'uncategorized') {
+        $pill_label = $category->name;
+        break;
+    }
+}
+
+// Pill outline uses the colour of the case study's expertise
+$expertise_ids = (array) get_post_meta(get_the_ID(), 'expertise', true);
+$expertise_id  = (int) reset($expertise_ids);
+$color         = $expertise_id ? get_field('category_color', $expertise_id) : null;
+$pill_color    = is_array($color) ? ($color['value'] ?? '') : $color;
+
 $details = array(
     'Completion'    => $completion,
     'Project Value' => $value,
@@ -24,8 +39,9 @@ $details = array(
     <!-- Intro -->
     <section class="fullscreen case-study">
         <section class="max-width max-padding case-study__intro">
-            <section class="pill">
-                <p class="pill__label">Case Study</p>
+            <section class="pill"<?php if ($pill_color) : ?>
+                style="box-shadow: none; border: 1px solid <?php echo esc_attr($pill_color); ?>;"<?php endif; ?>>
+                <p class="pill__label"><?php echo esc_html($pill_label); ?></p>
             </section>
             <h1 class="case-study__title"><?php the_title(); ?></h1>
             <?php if ($subtitle) : ?>

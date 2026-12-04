@@ -45,7 +45,7 @@ $label-column: unquote("max(18%, 13.75rem)");
     font-weight: 700;
     line-height: 100%;
     letter-spacing: -3.6px;
-    color: $orange;
+    color: $black;
     margin: 0;
 
     @include bp(tablet) {
@@ -103,7 +103,7 @@ $label-column: unquote("max(18%, 13.75rem)");
   &__label {
     @include paragraph-style;
     font-weight: 700;
-    color: $orange;
+    color: $black;
     margin: 0;
   }
 
@@ -149,7 +149,7 @@ $label-column: unquote("max(18%, 13.75rem)");
 
     dd {
       font-weight: 700;
-      margin-top: 0.75rem;
+      margin-top: 1.5em; // one blank line at the paragraph line height
     }
   }
 
@@ -202,7 +202,7 @@ $label-column: unquote("max(18%, 13.75rem)");
   }
 
   &__contact-band {
-    background-color: $orange;
+    background-color: $black;
     padding: 68px 1.5rem;
     display: flex;
     justify-content: center;
