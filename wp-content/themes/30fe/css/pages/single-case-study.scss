@@ -56,7 +56,7 @@ $label-column: unquote("max(18%, 13.75rem)");
 
   &__subtitle {
     font-size: 45px;
-    font-weight: 700;
+    font-weight: 400;
     line-height: 52px;
     color: $black;
     margin: 0;
@@ -149,13 +149,12 @@ $label-column: unquote("max(18%, 13.75rem)");
 
     dd {
       font-weight: 700;
-      margin-top: 1.5em; // one blank line at the paragraph line height
     }
   }
 
   &__line {
     border: none;
-    border-top: 2px solid $black;
+    border-top: 1px solid $black;
     margin: 0 0 7rem;
   }
 

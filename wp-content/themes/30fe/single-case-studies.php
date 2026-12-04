@@ -11,20 +11,17 @@ $methodology = get_field('methodology');
 $gallery     = get_field('gallery');
 $contact     = get_field('contact'); // Team post ID
 
-// Pill shows the first assigned category (ignoring the default one)
+// Pill shows the first assigned category (ignoring the default one), coloured as in Insights.
+// The same colour fills the Practice Lead band. The "Case Study" fallback is black.
 $pill_label = 'Case Study';
+$pill_color = '#1d1c1d';
 foreach (get_the_category() as $category) {
     if ($category->slug !== 'uncategorized') {
         $pill_label = $category->name;
+        $pill_color = theme_category_color($category->name);
         break;
     }
 }
-
-// Pill outline uses the colour of the case study's expertise
-$expertise_ids = (array) get_post_meta(get_the_ID(), 'expertise', true);
-$expertise_id  = (int) reset($expertise_ids);
-$color         = $expertise_id ? get_field('category_color', $expertise_id) : null;
-$pill_color    = is_array($color) ? ($color['value'] ?? '') : $color;
 
 $details = array(
     'Completion'    => $completion,
@@ -39,8 +36,8 @@ $details = array(
     <!-- Intro -->
     <section class="fullscreen case-study">
         <section class="max-width max-padding case-study__intro">
-            <section class="pill"<?php if ($pill_color) : ?>
-                style="box-shadow: none; border: 1px solid <?php echo esc_attr($pill_color); ?>;"<?php endif; ?>>
+            <section class="pill"
+                style="box-shadow: none; border: 1px solid <?php echo esc_attr($pill_color); ?>;">
                 <p class="pill__label"><?php echo esc_html($pill_label); ?></p>
             </section>
             <h1 class="case-study__title"><?php the_title(); ?></h1>
@@ -115,7 +112,8 @@ $details = array(
         $card_index = 0; // shows the "Practice Lead" pill
     ?>
     <section class="case-study__contact">
-        <section class="case-study__contact-band">
+        <section class="case-study__contact-band"
+            style="background-color: <?php echo esc_attr($pill_color); ?>;">
             <?php include get_template_directory() . '/modules/team-card.php'; ?>
         </section>
     </section>

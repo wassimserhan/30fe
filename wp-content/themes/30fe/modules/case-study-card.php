@@ -11,6 +11,7 @@ $excerpt = get_field('project_description') ?: get_the_content();
             <?php endif; ?>
         </figure>
         <div class="case-card__content">
+            <?php theme_case_study_card_pill(get_the_ID()); ?>
             <h3 class="case-card__title"><?php the_title(); ?></h3>
             <p class="case-card__copy"><?php echo esc_html(wp_trim_words(wp_strip_all_tags($excerpt), 18, '...')); ?></p>
         </div>

@@ -572,6 +572,37 @@ function theme_post_type_case_studies() {
     }
     add_action('init', 'theme_case_study_categories');
 
+    // Pill colour for a category, shared by Insights and case studies
+    function theme_category_color($name) {
+        // Stored names are HTML-encoded ("&amp;")
+        $name = wp_specialchars_decode($name);
+
+        if ($name === "Collision Reconstruction" || str_contains($name, "Biomechanics") || $name === "Digital Media Analysis" || $name === "Human Factors" || $name === "Special Investigations" || $name === "Transportation") {
+            return '#ff6f48';
+        } elseif (str_contains($name, "Fire Code") || $name === "Building Science & Building Envelope" || str_contains($name, "Structural Engineering") || $name === "Construction" || $name === "Geotechnical Engineering" || str_contains($name, "Electrical") || str_contains($name, "Materials") || $name === "Piping & HVAC") {
+            return '#0175df';
+        } elseif ($name === "Remediation") {
+            return '#08cb80';
+        }
+        return '#cbbea5';
+    }
+
+    // Category pill for case study cards, styled like the Insights cards
+    function theme_case_study_card_pill($post_id) {
+        $names = array();
+        $color = ''; // The "Case Study" fallback keeps the default black outline
+        foreach (get_the_category($post_id) as $category) {
+            if ($category->slug === 'uncategorized') continue;
+            $names[] = $category->name;
+            $color   = theme_category_color($category->name); // last one wins, as in Insights
+        }
+        printf(
+            '<span class="case-card__pill"%s>%s</span>',
+            $color ? ' style="border-color: ' . esc_attr($color) . ';"' : '',
+            esc_html($names ? implode(', ', $names) : 'Case Study')
+        );
+    }
+
     
 //Register Categories
 

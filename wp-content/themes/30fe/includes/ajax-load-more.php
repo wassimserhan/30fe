@@ -88,7 +88,7 @@ function case_studies_filter() {
     }
 
     wp_reset_postdata();
-    wp_send_json_error('No posts!');
+    wp_send_json_error('<p class="case-studies__empty">Case studies coming soon</p>');
 }
 add_action('wp_ajax_case_studies_filter', 'case_studies_filter');
 add_action('wp_ajax_nopriv_case_studies_filter', 'case_studies_filter');

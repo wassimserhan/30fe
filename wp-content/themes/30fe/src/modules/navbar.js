@@ -125,3 +125,8 @@ navItems.forEach(({ trigger, dropdown, icon }) => {
 ['resize', 'scroll'].forEach(event =>
   window.addEventListener(event, closeAllDropdowns)
 );
+
+// Close dropdowns on Escape
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeAllDropdowns();
+});

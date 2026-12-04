@@ -46,6 +46,7 @@ $cases = new WP_Query(array(
                 </a>
                 <a class="case-featured__content case-card__link" href="<?php echo esc_url(get_permalink($featured_main)); ?>">
                     <div class="case-card__content">
+                        <?php theme_case_study_card_pill($featured_main); ?>
                         <h3 class="case-card__title"><?php echo esc_html(get_the_title($featured_main)); ?></h3>
                         <p class="case-card__copy"><?php echo esc_html($case_excerpt($featured_main)); ?></p>
                     </div>
@@ -76,7 +77,12 @@ $cases = new WP_Query(array(
         <section class="max-width max-padding">
             <h2 class="case-studies__subheadline">All Case Studies</h2>
 
-            <?php $cs_categories = get_categories(); ?>
+            <?php
+            // "General" and "Uncategorized" aren't offered as case study filters
+            $cs_categories = array_filter(get_categories(), function ($cat) {
+                return !in_array($cat->slug, array('general', 'uncategorized'), true);
+            });
+            ?>
             <section class="team__search">
                 <div class="insights__filter-dropdown" data-action="case_studies_filter"
                     data-grid="#ajax-posts" data-load="#load-more">
@@ -94,6 +100,9 @@ $cases = new WP_Query(array(
             </div>
 
             <section id="ajax-posts" class="case-studies__grid">
+                <?php if (!$cases->have_posts()) : ?>
+                <p class="case-studies__empty">Case studies coming soon</p>
+                <?php endif; ?>
                 <?php while ($cases->have_posts()) : $cases->the_post();
                     include get_template_directory() . '/modules/case-study-card.php';
                 endwhile;

@@ -40,6 +40,7 @@ if ($cs_ids) :
             </a>
             <a class="case-featured__content case-card__link" href="<?php echo esc_url(get_permalink($cs_main)); ?>">
                 <div class="case-card__content">
+                    <?php theme_case_study_card_pill($cs_main->ID); ?>
                     <h3 class="case-card__title"><?php echo esc_html(get_the_title($cs_main)); ?></h3>
                     <p class="case-card__copy"><?php echo esc_html($cs_excerpt($cs_main->ID)); ?></p>
                 </div>
