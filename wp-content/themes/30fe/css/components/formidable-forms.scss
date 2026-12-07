@@ -41,7 +41,7 @@
 
 .with_frm_style select {
   background-color: transparent;
-  border: 1px solid $taupe;
+  border: 1px solid $black;
   border-radius: 0;
   min-height: 44px;
 }
@@ -126,7 +126,8 @@
 
 .contact .with_frm_style input[type="text"],
 .contact .with_frm_style input[type="email"],
-.contact .with_frm_style textarea {
+.contact .with_frm_style textarea,
+.contact .with_frm_style select {
   border: 1px solid $taupe;
 }
 

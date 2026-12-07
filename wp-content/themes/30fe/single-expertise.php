@@ -175,6 +175,46 @@ if ($file): ?>
     <!-- Recent Case Studies -->
     <?php include get_template_directory() . '/modules/expertise-case-studies.php'; ?>
 
+    <!-- Blog -->
+
+    <?php 
+     $homepagePosts = new WP_Query(array(
+      'posts_per_page' => 3,
+      'category_name' => $post->post_name,
+      )); ?>
+
+    <?php if($homepagePosts->have_posts()) :?>
+
+    <section class="insights fullscreen">
+        <section class="max-width max-padding">
+            <section class="pill">
+                <p class="pill__label">Blog</p>
+            </section>
+            <h2 class="insights__headline">Insights on <?php echo the_title() ?></h2>
+            <p>Read the latest publications by our experts.</p>
+            <br>
+
+
+            <section class="insights__grid">
+
+
+                <?php while ($homepagePosts->have_posts()): $homepagePosts->the_post();
+      ?>
+
+                <?php include get_template_directory() . '/modules/insights-card.php'; ?>
+
+                <?php endwhile ?>
+
+
+            </section>
+
+
+        </section>
+    </section>
+    <?php endif?>
+
+    <?php wp_reset_postdata() ?>
+
     <!-- Form -->
     <section class="expertise-form fullscreen">
         <section class="max-width max-padding expertise-form--no-padding">
@@ -216,45 +256,6 @@ if ($file): ?>
             </section>
         </section>
     </section>
-    <!-- Blog -->
-
-    <?php 
-     $homepagePosts = new WP_Query(array(
-      'posts_per_page' => 3,
-      'category_name' => $post->post_name,
-      )); ?>
-
-    <?php if($homepagePosts->have_posts()) :?>
-
-    <section class="insights fullscreen">
-        <section class="max-width max-padding">
-            <section class="pill">
-                <p class="pill__label">Blog</p>
-            </section>
-            <h2 class="insights__headline">Insights on <?php echo the_title() ?></h2>
-            <p>Read the latest publications by our experts.</p>
-            <br>
-
-
-            <section class="insights__grid">
-
-
-                <?php while ($homepagePosts->have_posts()): $homepagePosts->the_post();
-      ?>
-
-                <?php include get_template_directory() . '/modules/insights-card.php'; ?>
-
-                <?php endwhile ?>
-
-
-            </section>
-
-
-        </section>
-    </section>
-    <?php endif?>
-
-    <?php wp_reset_postdata() ?>
 </main>
 
 <?php 
