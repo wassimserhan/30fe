@@ -26,6 +26,48 @@
     // color: $black;
   }
 
+  // In-page links under the page title (Media, Our Work, Insights), styled as pills
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: $black;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    .pill__label {
+      color: inherit;
+    }
+
+    &:hover,
+    &:focus-visible {
+      background-color: $black;
+      color: $whitesmoke;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $black;
+      outline-offset: 2px;
+    }
+  }
+
+  &__link-arrow {
+    flex: none;
+    transition: transform 0.2s ease;
+  }
+
+  &__link:hover &__link-arrow {
+    transform: translateY(2px);
+  }
+
   &__figure {
     width: 100%;
 

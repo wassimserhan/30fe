@@ -1,1 +1,1 @@
-<?php return array('dependencies' => array('jquery'), 'version' => '47166a612c43047e6dc3');
+<?php return array('dependencies' => array('jquery'), 'version' => '772d90b16cfd2d5362f5');

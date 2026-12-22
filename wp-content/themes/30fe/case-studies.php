@@ -1,6 +1,6 @@
 <?php
 /*
-Template Name: Case Studies
+Template Name: Our Work
 */
 get_header();
 
@@ -32,7 +32,7 @@ $cases = new WP_Query(array(
             <?php endif; ?>
 
             <?php if ($featured_main || $featured_more) : ?>
-            <h2 class="case-studies__subheadline case-studies__subheadline--featured">Featured Case Studies</h2>
+            <h2 class="case-studies__subheadline case-studies__subheadline--featured">Featured Work</h2>
 
             <?php if ($featured_main) : ?>
             <article class="case-featured">
@@ -75,7 +75,7 @@ $cases = new WP_Query(array(
 
     <section class="case-studies fullscreen">
         <section class="max-width max-padding">
-            <h2 class="case-studies__subheadline">All Case Studies</h2>
+            <h2 class="case-studies__subheadline">All Work</h2>
 
             <?php
             // "General" and "Uncategorized" aren't offered as case study filters
@@ -101,7 +101,7 @@ $cases = new WP_Query(array(
 
             <section id="ajax-posts" class="case-studies__grid">
                 <?php if (!$cases->have_posts()) : ?>
-                <p class="case-studies__empty">Case studies coming soon</p>
+                <p class="case-studies__empty">Our work is coming soon</p>
                 <?php endif; ?>
                 <?php while ($cases->have_posts()) : $cases->the_post();
                     include get_template_directory() . '/modules/case-study-card.php';

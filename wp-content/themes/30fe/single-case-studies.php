@@ -12,8 +12,8 @@ $gallery     = get_field('gallery');
 $contact     = get_field('contact'); // Team post ID
 
 // Pill shows the first assigned category (ignoring the default one), coloured as in Insights.
-// The same colour fills the Practice Lead band. The "Case Study" fallback is black.
-$pill_label = 'Case Study';
+// The same colour fills the Practice Lead band. The "Our Work" fallback is black.
+$pill_label = 'Our Work';
 $pill_color = '#1d1c1d';
 foreach (get_the_category() as $category) {
     if ($category->slug !== 'uncategorized') {

@@ -1,7 +1,7 @@
 <?php
 // modules/case-studies-section.php
 // Expects: $cs_ids (array of case study post IDs: first = large item, rest = cards),
-//          $cs_heading (string), optional $cs_fullscreen (bool).
+//          $cs_heading (string), optional $cs_fullscreen (bool), optional $cs_anchor (id for in-page links).
 $cs_ids = array_values(array_filter((array) $cs_ids, function ($id) {
     return $id && get_post_status($id) === 'publish';
 }));
@@ -14,17 +14,17 @@ if ($cs_ids) :
         return wp_trim_words(wp_strip_all_tags($text), 18, '...');
     };
 ?>
-<section class="expertise-case-studies<?php echo !empty($cs_fullscreen) ? ' fullscreen' : ''; ?>">
+<section class="expertise-case-studies<?php echo !empty($cs_fullscreen) ? ' fullscreen' : ''; ?>"<?php echo !empty($cs_anchor) ? ' id="' . esc_attr($cs_anchor) . '"' : ''; ?>>
     <section class="max-width max-padding">
         <header class="expertise-case-studies__header">
             <div class="expertise-case-studies__title">
                 <section class="pill">
-                    <p class="pill__label">Case Study</p>
+                    <p class="pill__label">Our Work</p>
                 </section>
                 <h2 class="expertise-case-studies__headline"><?php echo esc_html($cs_heading); ?></h2>
                 <p class="expertise-case-studies__copy">See how our expertise is applied to real projects, challenges, and investigations.</p>
             </div>
-            <a class="expertise-case-studies__button" href="<?php echo esc_url(site_url('/case-studies')); ?>">View all</a>
+            <a class="expertise-case-studies__button" href="<?php echo esc_url(site_url('/our-work')); ?>">View all</a>
         </header>
 
         <hr class="expertise-case-studies__line">

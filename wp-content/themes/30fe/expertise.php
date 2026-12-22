@@ -69,7 +69,7 @@ $selected_ids = array_merge(
             </section>
         </section>
 
-        <?php $cs_ids = $selected_ids; $cs_heading = 'Selected Case Studies'; include get_template_directory() . '/modules/case-studies-section.php'; ?>
+        <?php $cs_ids = $selected_ids; $cs_heading = 'Selected Work'; include get_template_directory() . '/modules/case-studies-section.php'; ?>
 
         <?php include get_template_directory() . '/modules/email.php'; ?>
     </section>
@@ -114,7 +114,7 @@ $selected_ids = array_merge(
                 </section>
             </section>
         </section>
-        <?php $cs_ids = $selected_ids; $cs_heading = 'Selected Case Studies'; include get_template_directory() . '/modules/case-studies-section.php'; ?>
+        <?php $cs_ids = $selected_ids; $cs_heading = 'Selected Work'; include get_template_directory() . '/modules/case-studies-section.php'; ?>
 
         <?php include get_template_directory() . '/modules/email.php'; ?>
     </section>

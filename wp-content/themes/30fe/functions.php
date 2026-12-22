@@ -3,6 +3,7 @@
 require get_theme_file_path('/includes/search-route.php');
 require get_theme_file_path('/includes/ajax-load-more.php');
 require get_theme_file_path('/includes/insights-search.php');
+require get_theme_file_path('/includes/expertise-videos.php');
 
 
 // register REST here
@@ -532,12 +533,12 @@ function theme_post_type_expertise() {
 
 function theme_post_type_case_studies() {
     $labels = array(
-        "name" => __( "Case Studies", "" ),
-        "singular_name" => __( "Case Study", "" ),
-        'add_new' => _x('Add New', 'case study item'),
-        'add_new_item' => __('Add New Case Study'),
-        'edit_item' => __('Edit Case Study'),
-        'new_item' => __('New Case Study'),
+        "name" => __( "Our Work", "" ),
+        "singular_name" => __( "Work Item", "" ),
+        'add_new' => _x('Add New', 'work item'),
+        'add_new_item' => __('Add New Work Item'),
+        'edit_item' => __('Edit Work Item'),
+        'new_item' => __('New Work Item'),
     );
 
     $args = array(
@@ -556,7 +557,7 @@ function theme_post_type_case_studies() {
         "capability_type" => "post",
         "map_meta_cap" => true,
         "hierarchical" => false,
-        "rewrite" => array( "slug" => "case-studies", "with_front" => true ),
+        "rewrite" => array( "slug" => "our-work", "with_front" => true ),
         "query_var" => true,
         "supports" => array( "title", "thumbnail", "editor" ),
     );
@@ -590,7 +591,7 @@ function theme_post_type_case_studies() {
     // Category pill for case study cards, styled like the Insights cards
     function theme_case_study_card_pill($post_id) {
         $names = array();
-        $color = ''; // The "Case Study" fallback keeps the default black outline
+        $color = ''; // The "Our Work" fallback keeps the default black outline
         foreach (get_the_category($post_id) as $category) {
             if ($category->slug === 'uncategorized') continue;
             $names[] = $category->name;
@@ -599,8 +600,31 @@ function theme_post_type_case_studies() {
         printf(
             '<span class="case-card__pill"%s>%s</span>',
             $color ? ' style="border-color: ' . esc_attr($color) . ';"' : '',
-            esc_html($names ? implode(', ', $names) : 'Case Study')
+            esc_html($names ? implode(', ', $names) : 'Our Work')
         );
+    }
+
+    // Latest case studies for an expertise post, from the category with the same name.
+    // Names match ignoring punctuation and a trailing "s" ("Building & Fire Code(s)").
+    function theme_expertise_case_study_ids($post_id) {
+        $normalize = function ($name) {
+            $name = strtolower(wp_specialchars_decode(html_entity_decode($name, ENT_QUOTES), ENT_QUOTES));
+            return rtrim(preg_replace('/[^a-z0-9]/', '', $name), 's');
+        };
+
+        $title = $normalize(get_post_field('post_title', $post_id));
+        foreach (get_categories(array('hide_empty' => false)) as $category) {
+            if ($normalize($category->name) === $title) {
+                return get_posts(array(
+                    'post_type'      => 'case-studies',
+                    'post_status'    => 'publish',
+                    'posts_per_page' => 4,
+                    'fields'         => 'ids',
+                    'category__in'   => array($category->term_id),
+                ));
+            }
+        }
+        return array(); // no matching category: no section (an unfiltered query would show everything)
     }
 
     

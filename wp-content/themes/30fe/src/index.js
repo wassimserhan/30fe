@@ -236,6 +236,7 @@ import './modules/blogSearch';
 import './modules/homeStatsMobile';
 import './modules/homeStats';
 import './modules/accordion';
+import './modules/videoAccordion';
 import './modules/horizontal-timeline';
 import './modules/navColors';
 import './modules/navbar';
