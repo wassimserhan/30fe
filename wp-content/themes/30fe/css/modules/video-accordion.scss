@@ -1,0 +1,252 @@
+// Video version of the homepage accordion (single expertise pages).
+// Side-by-side panels on desktop, stacked panels from laptop down.
+$video-tab: 69px;
+
+.expertise-videos {
+  background-color: $whitesmoke;
+
+  // The case studies section below brings its own top padding
+  .max-padding {
+    padding-bottom: 0;
+  }
+
+  // Same type as the "Recent Work" header below
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 768px;
+    margin-bottom: 48px;
+  }
+
+  &__headline {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 100%;
+    letter-spacing: -2.4px;
+
+    @include bp(tablet) {
+      font-size: 36px;
+      letter-spacing: -1.8px;
+    }
+  }
+
+  &__copy {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.6px;
+  }
+}
+
+.video-accordion {
+  display: flex;
+  border: 1px solid $black;
+  container-type: inline-size;
+
+  @include bp(laptop) {
+    flex-direction: column;
+  }
+
+  &__item {
+    display: flex;
+    flex: 0 0 $video-tab;
+    min-width: 0;
+    overflow: hidden;
+    transition: flex-grow 200ms ease;
+
+    &.active {
+      flex-grow: 1;
+    }
+
+    & + & {
+      border-left: 1px solid $black;
+    }
+
+    @include bp(laptop) {
+      flex: none;
+      flex-direction: column;
+
+      & + & {
+        border-left: 0;
+        border-top: 1px solid $black;
+      }
+    }
+  }
+
+  &__tab {
+    display: flex;
+    flex: 0 0 $video-tab;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+    border: 0;
+    background: none;
+    color: $black;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 120%;
+    letter-spacing: -0.6px;
+    text-transform: none;
+    text-align: left;
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: -6px;
+    }
+
+    @include bp(laptop) {
+      flex: none;
+      flex-direction: row;
+      justify-content: flex-start;
+      gap: 16px;
+      width: 100%;
+      padding: 16px 25px;
+    }
+  }
+
+  &__label {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+
+    @include bp(laptop) {
+      writing-mode: horizontal-tb;
+      transform: none;
+    }
+  }
+
+  // Fixed at its open width, so nothing reflows while a panel slides
+  &__body {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    width: calc(100cqw - #{$video-tab} * var(--video-count));
+    min-height: 600px;
+    padding: 2rem;
+    visibility: hidden;
+    opacity: 0;
+
+    .active > & {
+      visibility: visible;
+      opacity: 1;
+      transition: opacity 0.3s ease 0.2s;
+    }
+
+    @include bp(laptop) {
+      display: none;
+      width: 100%;
+      min-height: 0;
+      padding: 0 25px 25px;
+
+      .active > & {
+        display: flex;
+      }
+    }
+  }
+
+  &__headline {
+    font-size: 47px;
+    line-height: 100%;
+    letter-spacing: -2.6px;
+
+    // The tab already shows the headline when stacked
+    @include bp(laptop) {
+      display: none;
+    }
+  }
+
+  &__copy {
+    padding-top: 24px;
+
+    @include bp(laptop) {
+      padding-top: 0;
+    }
+  }
+
+  &__item.black-bg,
+  &__item.blue-bg {
+    .video-accordion__tab,
+    .video-accordion__headline,
+    .video-accordion__copy {
+      color: $whitesmoke;
+    }
+  }
+
+  &__media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background-color: $black;
+
+    video,
+    iframe,
+    img {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    img {
+      object-fit: cover;
+    }
+  }
+
+  &__play {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+    }
+
+    &::before {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background-color: $orange;
+      transition: transform 0.2s ease;
+    }
+
+    &::after {
+      margin-left: 3px;
+      border-style: solid;
+      border-width: 14px 0 14px 22px;
+      border-color: transparent transparent transparent $black;
+    }
+
+    &:hover::before {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    &:focus-visible {
+      outline: 3px solid $orange;
+      outline-offset: 3px;
+    }
+  }
+
+  &__play[hidden] {
+    display: none;
+  }
+}
+
+// Targets of the links under the expertise pill: land below the fixed header
+#media,
+#our-work,
+#insights {
+  scroll-margin-top: 120px;
+}

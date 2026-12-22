@@ -169,8 +169,8 @@ endif;
                             target="_self">News</a>
                         <a class="nav__items nav__items__button" href="<?php echo site_url('/events')?>"
                             target="_self">Events</a>
-                        <a class="nav__items nav__items__button" href="<?php echo site_url('/case-studies')?>"
-                            target="_self">Case Studies</a>
+                        <a class="nav__items nav__items__button" href="<?php echo site_url('/our-work')?>"
+                            target="_self">Our Work</a>
                     </ul>
                 </section>
             </li>
@@ -344,7 +344,7 @@ endif;
                     <a class="nav__items--mobile nav__items--mobile--accordion nav-links"
                         href="<?php echo site_url('/events')?>" target="_self">Events</a>
                     <a class="nav__items--mobile nav__items--mobile--accordion nav-links"
-                        href="<?php echo site_url('/case-studies')?>" target="_self">Case Studies</a>
+                        href="<?php echo site_url('/our-work')?>" target="_self">Our Work</a>
 
 
 

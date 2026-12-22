@@ -9,7 +9,24 @@ get_header();
 ?>
 
 
-<?php $color = get_field('category_color');?>
+<?php
+$color = get_field('category_color');
+
+// Sections further down, looked up first so the links under the pill only point to ones that show
+$has_media    = (bool) theme_get_expertise_videos(get_the_ID());
+$has_work     = (bool) array_filter(theme_expertise_case_study_ids(get_the_ID()), function ($id) {
+    return get_post_status($id) === 'publish';
+});
+$homepagePosts = new WP_Query(array(
+    'posts_per_page' => 3,
+    'category_name'  => $post->post_name,
+));
+$section_links = array_filter(array(
+    'media'    => $has_media ? 'Media' : '',
+    'our-work' => $has_work ? 'Our Work' : '',
+    'insights' => $homepagePosts->have_posts() ? 'Insights' : '',
+));
+?>
 
 <main class="main-container">
     <section data-nav-color="<?php echo esc_html($color['value']); ?>"
@@ -22,6 +39,18 @@ get_header();
             </a>
             <section class="industry__intro">
                 <h2 class="industry__title industry__title"><?php the_title() ?></h2>
+                <?php if ($section_links) : ?>
+                <nav class="industry__links" aria-label="On this page">
+                    <?php foreach ($section_links as $anchor => $label) : ?>
+                    <a class="pill industry__link" href="#<?php echo esc_attr($anchor); ?>">
+                        <span class="pill__label"><?php echo esc_html($label); ?></span>
+                        <svg class="industry__link-arrow" width="9" height="12" viewBox="0 0 23 31" aria-hidden="true" focusable="false">
+                            <path d="M10.44 30.56a1.5 1.5 0 0 0 2.12 0l9.55-9.55a1.5 1.5 0 0 0-2.12-2.12L11.5 27.38l-8.49-8.49a1.5 1.5 0 0 0-2.12 2.12l9.55 9.55ZM10 .5v29h3V.5h-3Z" fill="currentColor"/>
+                        </svg>
+                    </a>
+                    <?php endforeach; ?>
+                </nav>
+                <?php endif; ?>
                 <p class="industry__copy industry__copy"><?php echo get_field('intro') ;?></p>
                 <?php
 $file = get_field('download'); // returns file URL (if ACF return format is set to "File URL")
@@ -172,20 +201,17 @@ if ($file): ?>
 
 
 
-    <!-- Recent Case Studies -->
+    <!-- Videos -->
+    <?php include get_template_directory() . '/modules/expertise-videos.php'; ?>
+
+    <!-- Recent Work -->
     <?php include get_template_directory() . '/modules/expertise-case-studies.php'; ?>
 
     <!-- Blog -->
 
-    <?php 
-     $homepagePosts = new WP_Query(array(
-      'posts_per_page' => 3,
-      'category_name' => $post->post_name,
-      )); ?>
-
     <?php if($homepagePosts->have_posts()) :?>
 
-    <section class="insights fullscreen">
+    <section class="insights fullscreen" id="insights">
         <section class="max-width max-padding">
             <section class="pill">
                 <p class="pill__label">Blog</p>
